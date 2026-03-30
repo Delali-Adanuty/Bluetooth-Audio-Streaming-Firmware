@@ -1,0 +1,17 @@
+# ESP-IDF Build and Configuration files
+build/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+managed_components/
+
+# Python Test Harness files
+__pycache__/
+venv/
+*.csv
+.pytest_cache/
+
+# IDE files
+.vscode/
+*.swp
+.DS_Store
