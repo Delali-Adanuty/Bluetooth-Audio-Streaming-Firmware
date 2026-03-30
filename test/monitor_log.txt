@@ -1,0 +1,274 @@
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6280
+load:0x40078000,len:15864
+load:0x40080400,len:3920
+entry 0x40080644
+I (27) boot: ESP-IDF v5.5.3 2nd stage bootloader
+I (27) boot: compile time Mar 29 2026 23:36:20
+I (28) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (32) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2b480h (177280) map
+I (147) esp_image: segment 1: paddr=0003b4a8 vaddr=3ffbdb60 size=04b70h ( 19312) load
+I (154) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a73ach (684972) map
+I (388) esp_image: segment 3: paddr=000e73d4 vaddr=3ffc26d0 size=0020ch (   524) load
+I (389) esp_image: segment 4: paddr=000e75e8 vaddr=40080000 size=18224h ( 98852) load
+I (431) esp_image: segment 5: paddr=000ff814 vaddr=50000000 size=00020h (    32) load
+I (443) boot: Loaded app from partition at offset 0x10000
+I (443) boot: Disabling RNG early entropy source...
+I (454) cpu_start: Multicore app
+I (462) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (462) cpu_start: Pro cpu start user code
+I (462) cpu_start: cpu freq: 160000000 Hz
+I (464) app_init: Application information:
+I (468) app_init: Project name:     a2dp_sink_stream
+I (473) app_init: App version:      a56dd0e-dirty
+I (477) app_init: Compile time:     Mar 30 2026 01:28:20
+I (482) app_init: ELF file SHA256:  201948b00...
+I (486) app_init: ESP-IDF:          v5.5.3
+I (490) efuse_init: Min chip rev:     v0.0
+I (494) efuse_init: Max chip rev:     v3.99
+I (498) efuse_init: Chip rev:         v3.1
+I (502) heap_init: Initializing. RAM available for dynamic allocation:
+I (508) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM
+I (513) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM
+I (518) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM
+I (524) heap_init: At 3FFCC850 len 000137B0 (77 KiB): DRAM
+I (529) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (534) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (540) heap_init: At 40098224 len 00007DDC (31 KiB): IRAM
+I (546) spi_flash: detected chip: generic
+I (549) spi_flash: flash io: dio
+W (551) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (565) coexist: coex firmware version: 093e3d2
+I (569) main_task: Started on CPU0
+I (579) main_task: Calling app_main()
+I (599) BTDM_INIT: BT controller compile version [045a658]
+I (599) BTDM_INIT: Using main XTAL as clock source
+I (599) BTDM_INIT: Bluetooth MAC: 3c:8a:1f:81:d3:e2
+I (609) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (1249) BREDR_APP: Own address:[3c:8a:1f:81:d3:e2]
+I (1259) AUDIO_OUT: Audio output initialized
+W (1259) BT_BTC: A2DP Enable without AVRC
+I (1269) BT_AV: A2DP PROF STATE: Init Complete
+I (1269) BREDR_APP: event: 10
+I (1279) BT_AV: Get delay report value: delay_value: 1200 * 1/10 ms
+I (1279) BREDR_APP: event: 23
+I (1279) main_task: Returned from app_main()
+I (1279) BT_AV: Set delay report value: success, delay_value: 1250 * 1/10 ms
+I (6259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+I (11259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+W (13689) BT_HCI: hcif conn complete: hdl 0x80, st 0x0
+I (13699) BREDR_APP: ESP_BT_GAP_ACL_CONN_CMPL_STAT_EVT Connected to [08:8e:dc:5d:b2:69], status: 0x0
+W (13919) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 8000
+W (14069) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 32000
+I (14159) BREDR_APP: Encryption mode to [08:8e:dc:5d:b2:69] changed to E0
+W (14229) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 8000
+I (14249) BT_AV: A2DP connection state: Connecting, [08:8e:dc:5d:b2:69]
+I (14529) SNK_SRV_I2S: A2DP audio stream configuration, codec type: 0
+I (14529) SNK_SRV_I2S: Configure audio player: 0x2-0x1-0x1-0x1-0x1-2-53
+I (14529) SNK_SRV_I2S: Audio player configured, sample rate: 44100
+I (14529) BT_AV: protocol service capabilities configured: 0x1
+I (14539) BT_AV: Peer device support delay reporting
+W (14939) BT_APPL: new conn_srvc id:19, app_id:0
+I (14939) BT_AV: A2DP connection state: Connected, [08:8e:dc:5d:b2:69]
+W (14939) BT_BTC: AVRC not Init, not using it.
+I (14939) SNK_SRV_I2S: ringbuffer data empty! mode changed: RINGBUFFER_MODE_PREFETCHING
+I (15149) BT_LOG: bta_av_link_role_ok hndl:x41 role:1 conn_audio:x1 bits:1 features:x8400
+W (15149) BT_APPL: new conn_srvc id:19, app_id:1
+I (15149) BT_AV: A2DP audio state: Started
+I (16259) AUDIO_OUT: Audio received: 180224 bytes in last 5s
+W (20499) BT_APPL: bta_av_str_stopped status 0
+W (20499) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(30 54)
+I (20509) BT_AV: A2DP audio state: Suspended
+I (20509) BT_AV: A2DP connection state: Disconnected, [08:8e:dc:5d:b2:69]
+W (20559) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 32000
+W (20559) BT_HCI: hcif mode change: hdl 0x80, mode 2, intv 54, status 0x0
+I (20569) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 2, interval: 33.75 ms
+I (21259) AUDIO_OUT: Audio received: 745472 bytes in last 5s
+W (21559) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x0
+I (21559) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 0, interval: 0.00 ms
+W (21639) BT_HCI: hcif disc complete: hdl 0x80, rsn 0x13 dev_find 1
+I (21639) BREDR_APP: ESP_BT_GAP_ACL_DISC_CMPL_STAT_EVT Disconnected from [08:8e:dc:5d:b2:69], reason: 0x113
+W (25149) BT_HCI: hcif conn complete: hdl 0x81, st 0x0
+I (25149) BREDR_APP: ESP_BT_GAP_ACL_CONN_CMPL_STAT_EVT Connected to [08:8e:dc:5d:b2:69], status: 0x0
+W (25239) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 8000
+W (25409) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 32000
+W (25539) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 8000
+I (25559) BT_AV: A2DP connection state: Connecting, [08:8e:dc:5d:b2:69]
+I (25839) SNK_SRV_I2S: A2DP audio stream configuration, codec type: 0
+I (25839) SNK_SRV_I2S: Configure audio player: 0x2-0x1-0x1-0x1-0x1-2-53
+I (25839) SNK_SRV_I2S: Audio player configured, sample rate: 44100
+I (25849) BT_AV: protocol service capabilities configured: 0x1
+I (25849) BT_AV: Peer device support delay reporting
+I (26259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+W (26269) BT_APPL: new conn_srvc id:19, app_id:0
+I (26269) BT_AV: A2DP connection state: Connected, [08:8e:dc:5d:b2:69]
+W (26269) BT_BTC: AVRC not Init, not using it.
+I (26269) SNK_SRV_I2S: ringbuffer data empty! mode changed: RINGBUFFER_MODE_PREFETCHING
+W (29469) BT_HCI: hci cmd send: sniff: hdl 0x81, intv(400 800)
+W (29589) BT_HCI: hcif mode change: hdl 0x81, mode 2, intv 800, status 0x0
+I (29599) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 2, interval: 500.00 ms
+W (30659) BT_HCI: hcif mode change: hdl 0x81, mode 0, intv 0, status 0x0
+I (30659) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 0, interval: 0.00 ms
+I (31259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+I (31349) BT_LOG: bta_av_link_role_ok hndl:x41 role:1 conn_audio:x1 bits:1 features:x8400
+W (31349) BT_APPL: new conn_srvc id:19, app_id:1
+I (31359) BT_AV: A2DP audio state: Started
+W (35989) BT_APPL: bta_av_str_stopped status 0
+W (35989) BT_HCI: hci cmd send: sniff: hdl 0x81, intv(30 54)
+I (35999) BT_AV: A2DP audio state: Suspended
+I (35999) BT_AV: A2DP connection state: Disconnected, [08:8e:dc:5d:b2:69]
+W (36029) BT_HCI: hcif mode change: hdl 0x81, mode 2, intv 54, status 0x0
+I (36029) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 2, interval: 33.75 ms
+W (36069) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 32000
+I (36259) AUDIO_OUT: Audio received: 811008 bytes in last 5s
+W (37119) BT_HCI: hcif mode change: hdl 0x81, mode 0, intv 0, status 0x0
+I (37119) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 0, interval: 0.00 ms
+W (37199) BT_HCI: hcif disc complete: hdl 0x81, rsn 0x13 dev_find 1
+I (37199) BREDR_APP: ESP_BT_GAP_ACL_DISC_CMPL_STAT_EVT Disconnected from [08:8e:dc:5d:b2:69], reason: 0x113
+I (41259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+W (41959) BT_HCI: hcif conn complete: hdl 0x80, st 0x0
+I (41969) BREDR_APP: ESP_BT_GAP_ACL_CONN_CMPL_STAT_EVT Connected to [08:8e:dc:5d:b2:69], status: 0x0
+W (42049) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 8000
+W (42269) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 32000
+W (42549) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 8000
+I (42559) BT_AV: A2DP connection state: Connecting, [08:8e:dc:5d:b2:69]
+I (42809) SNK_SRV_I2S: A2DP audio stream configuration, codec type: 0
+I (42809) SNK_SRV_I2S: Configure audio player: 0x2-0x1-0x1-0x1-0x1-2-53
+I (42809) SNK_SRV_I2S: Audio player configured, sample rate: 44100
+I (42819) BT_AV: protocol service capabilities configured: 0x1
+I (42819) BT_AV: Peer device support delay reporting
+W (43089) BT_APPL: new conn_srvc id:19, app_id:0
+I (43089) BT_AV: A2DP connection state: Connected, [08:8e:dc:5d:b2:69]
+W (43089) BT_BTC: AVRC not Init, not using it.
+I (43089) SNK_SRV_I2S: ringbuffer data empty! mode changed: RINGBUFFER_MODE_PREFETCHING
+I (43989) BT_LOG: bta_av_link_role_ok hndl:x41 role:1 conn_audio:x1 bits:1 features:x8400
+W (43989) BT_APPL: new conn_srvc id:19, app_id:1
+I (43999) BT_AV: A2DP audio state: Started
+I (46259) AUDIO_OUT: Audio received: 389120 bytes in last 5s
+I (51259) AUDIO_OUT: Audio received: 884736 bytes in last 5s
+W (54919) BT_APPL: bta_av_str_stopped status 0
+W (54919) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(30 54)
+I (54929) BT_AV: A2DP audio state: Suspended
+I (54929) BT_AV: A2DP connection state: Disconnected, [08:8e:dc:5d:b2:69]
+W (54939) BT_HCI: hcif mode change: hdl 0x80, mode 2, intv 54, status 0x0
+W (54939) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 32000
+I (54939) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 2, interval: 33.75 ms
+W (55989) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x0
+I (55989) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 0, interval: 0.00 ms
+W (56069) BT_HCI: hcif disc complete: hdl 0x80, rsn 0x13 dev_find 1
+I (56069) BREDR_APP: ESP_BT_GAP_ACL_DISC_CMPL_STAT_EVT Disconnected from [08:8e:dc:5d:b2:69], reason: 0x113
+I (56259) AUDIO_OUT: Audio received: 643072 bytes in last 5s
+I (61259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+I (66259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+W (67369) BT_HCI: hcif conn complete: hdl 0x81, st 0x0
+I (67369) BREDR_APP: ESP_BT_GAP_ACL_CONN_CMPL_STAT_EVT Connected to [08:8e:dc:5d:b2:69], status: 0x0
+W (67469) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 8000
+W (67659) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 32000
+W (67769) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 8000
+I (67779) BT_AV: A2DP connection state: Connecting, [08:8e:dc:5d:b2:69]
+I (67839) SNK_SRV_I2S: A2DP audio stream configuration, codec type: 0
+I (67839) SNK_SRV_I2S: Configure audio player: 0x2-0x1-0x1-0x1-0x1-2-53
+I (67839) SNK_SRV_I2S: Audio player configured, sample rate: 44100
+I (67849) BT_AV: protocol service capabilities configured: 0x1
+I (67849) BT_AV: Peer device support delay reporting
+W (67929) BT_APPL: new conn_srvc id:19, app_id:0
+I (67939) BT_AV: A2DP connection state: Connected, [08:8e:dc:5d:b2:69]
+W (67939) BT_BTC: AVRC not Init, not using it.
+I (67939) SNK_SRV_I2S: ringbuffer data empty! mode changed: RINGBUFFER_MODE_PREFETCHING
+I (69059) BT_LOG: bta_av_link_role_ok hndl:x41 role:1 conn_audio:x1 bits:1 features:x8400
+W (69059) BT_APPL: new conn_srvc id:19, app_id:1
+I (69069) BT_AV: A2DP audio state: Started
+I (71259) AUDIO_OUT: Audio received: 376832 bytes in last 5s
+W (75839) BT_APPL: bta_av_str_stopped status 0
+W (75849) BT_HCI: hci cmd send: sniff: hdl 0x81, intv(30 54)
+I (75849) BT_AV: A2DP audio state: Suspended
+I (75849) BT_AV: A2DP connection state: Disconnected, [08:8e:dc:5d:b2:69]
+W (75869) BT_HCI: hcif mode change: hdl 0x81, mode 2, intv 54, status 0x0
+I (75869) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 2, interval: 33.75 ms
+W (75909) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 32000
+I (76259) AUDIO_OUT: Audio received: 806912 bytes in last 5s
+W (76929) BT_HCI: hcif mode change: hdl 0x81, mode 0, intv 0, status 0x0
+I (76929) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 0, interval: 0.00 ms
+W (77009) BT_HCI: hcif disc complete: hdl 0x81, rsn 0x13 dev_find 1
+I (77009) BREDR_APP: ESP_BT_GAP_ACL_DISC_CMPL_STAT_EVT Disconnected from [08:8e:dc:5d:b2:69], reason: 0x113
+I (81259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+W (85659) BT_HCI: hcif conn complete: hdl 0x80, st 0x0
+I (85659) BREDR_APP: ESP_BT_GAP_ACL_CONN_CMPL_STAT_EVT Connected to [08:8e:dc:5d:b2:69], status: 0x0
+W (85779) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 8000
+W (85989) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 32000
+W (86099) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 8000
+I (86109) BT_AV: A2DP connection state: Connecting, [08:8e:dc:5d:b2:69]
+I (86259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+I (86399) SNK_SRV_I2S: A2DP audio stream configuration, codec type: 0
+I (86399) SNK_SRV_I2S: Configure audio player: 0x2-0x1-0x1-0x1-0x1-2-53
+I (86399) SNK_SRV_I2S: Audio player configured, sample rate: 44100
+I (86399) BT_AV: protocol service capabilities configured: 0x1
+I (86409) BT_AV: Peer device support delay reporting
+W (86859) BT_APPL: new conn_srvc id:19, app_id:0
+I (86859) BT_AV: A2DP connection state: Connected, [08:8e:dc:5d:b2:69]
+W (86859) BT_BTC: AVRC not Init, not using it.
+I (86859) SNK_SRV_I2S: ringbuffer data empty! mode changed: RINGBUFFER_MODE_PREFETCHING
+I (88759) BT_LOG: bta_av_link_role_ok hndl:x41 role:1 conn_audio:x1 bits:1 features:x8400
+W (88759) BT_APPL: new conn_srvc id:19, app_id:1
+I (88769) BT_AV: A2DP audio state: Started
+I (91259) AUDIO_OUT: Audio received: 421888 bytes in last 5s
+I (96259) AUDIO_OUT: Audio received: 884736 bytes in last 5s
+W (97209) BT_APPL: bta_av_str_stopped status 0
+W (97209) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(30 54)
+I (97209) BT_AV: A2DP audio state: Suspended
+I (97209) BT_AV: A2DP connection state: Disconnected, [08:8e:dc:5d:b2:69]
+W (97279) BT_HCI: hcif mode change: hdl 0x80, mode 2, intv 54, status 0x0
+I (97279) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 2, interval: 33.75 ms
+W (97329) BT_HCI: hcif link supv_to changed: hdl 0x80, supv_to 32000
+W (98279) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x0
+I (98279) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 0, interval: 0.00 ms
+W (98359) BT_HCI: hcif disc complete: hdl 0x80, rsn 0x13 dev_find 1
+I (98359) BREDR_APP: ESP_BT_GAP_ACL_DISC_CMPL_STAT_EVT Disconnected from [08:8e:dc:5d:b2:69], reason: 0x113
+I (101259) AUDIO_OUT: Audio received: 167936 bytes in last 5s
+W (105739) BT_HCI: hcif conn complete: hdl 0x81, st 0x0
+I (105739) BREDR_APP: ESP_BT_GAP_ACL_CONN_CMPL_STAT_EVT Connected to [08:8e:dc:5d:b2:69], status: 0x0
+W (105859) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 8000
+W (106059) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 32000
+W (106209) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 8000
+I (106209) BT_AV: A2DP connection state: Connecting, [08:8e:dc:5d:b2:69]
+I (106259) AUDIO_OUT: Audio received: 0 bytes in last 5s
+I (106339) SNK_SRV_I2S: A2DP audio stream configuration, codec type: 0
+I (106339) SNK_SRV_I2S: Configure audio player: 0x2-0x1-0x1-0x1-0x1-2-53
+I (106339) SNK_SRV_I2S: Audio player configured, sample rate: 44100
+I (106339) BT_AV: protocol service capabilities configured: 0x1
+I (106349) BT_AV: Peer device support delay reporting
+W (106419) BT_APPL: new conn_srvc id:19, app_id:0
+I (106419) BT_AV: A2DP connection state: Connected, [08:8e:dc:5d:b2:69]
+W (106419) BT_BTC: AVRC not Init, not using it.
+I (106419) SNK_SRV_I2S: ringbuffer data empty! mode changed: RINGBUFFER_MODE_PREFETCHING
+I (107309) BT_LOG: bta_av_link_role_ok hndl:x41 role:1 conn_audio:x1 bits:1 features:x8400
+W (107309) BT_APPL: new conn_srvc id:19, app_id:1
+I (107319) BT_AV: A2DP audio state: Started
+I (111259) AUDIO_OUT: Audio received: 688128 bytes in last 5s
+W (113179) BT_APPL: bta_av_str_stopped status 0
+W (113179) BT_HCI: hci cmd send: sniff: hdl 0x81, intv(30 54)
+I (113179) BT_AV: A2DP audio state: Suspended
+W (113189) BT_HCI: hcif mode change: hdl 0x81, mode 2, intv 54, status 0x0
+I (113189) BT_AV: A2DP connection state: Disconnected, [08:8e:dc:5d:b2:69]
+I (113189) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 2, interval: 33.75 ms
+W (113229) BT_HCI: hcif link supv_to changed: hdl 0x81, supv_to 32000
+W (114139) BT_HCI: hcif mode change: hdl 0x81, mode 0, intv 0, status 0x0
+I (114139) BREDR_APP: ESP_BT_GAP_MODE_CHG_EVT mode: 0, interval: 0.00 ms
+W (114219) BT_HCI: hcif disc complete: hdl 0x81, rsn 0x13 dev_find 1
+I (114219) BREDR_APP: ESP_BT_GAP_ACL_DISC_CMPL_STAT_EVT Disconnected from [08:8e:dc:5d:b2:69], reason: 0x113
+I (116259) AUDIO_OUT: Audio received: 335872 bytes in last 5s

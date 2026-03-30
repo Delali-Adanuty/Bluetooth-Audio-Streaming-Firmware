@@ -5,6 +5,6 @@ else()
 endif()
 
 idf_component_register(SRCS "main.c" "audio_output.c"
-                    PRIV_REQUIRES bt bt_app_core_utils bredr_app_common_utils a2dp_sink_common_utils driver
+                    PRIV_REQUIRES bt bt_app_core_utils bredr_app_common_utils a2dp_sink_common_utils esp_ringbuf
                     PRIV_REQUIRES ${EXTRA_COMPONENTS}
                     INCLUDE_DIRS ".")

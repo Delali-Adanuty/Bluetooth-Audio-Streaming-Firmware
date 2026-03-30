@@ -1,91 +1,97 @@
-| Supported Targets | ESP32 |
-| ----------------- | ----- |
+# ESP32 Bluetooth Speaker Firmware
 
-A2DP-SINK-STREAM EXAMPLE
-======================
+A Bluetooth A2DP audio sink implementation on the ESP32, allowing any phone or
+computer to stream audio to the ESP32 over Classic Bluetooth — similar to how a
+Bluetooth speaker works.
 
-Example of A2DP audio sink role
+## Hardware
 
-This is the example of API implementing Advanced Audio Distribution Profile to receive an audio stream.
+- ESP32 development board (tested on ESP32-WROOM, chip revision v3.1)
+- 3.5mm stereo headphone jack breakout board
+- 3x jumper wires
 
-This example involves the use of Bluetooth legacy profile A2DP for audio stream reception and I2S for audio stream output interface.
+### Wiring
 
-## Required components
+| ESP32 Pin | Jack Pin     |
+| --------- | ------------ |
+| GPIO25    | Tip (Left)   |
+| GPIO26    | Ring (Right) |
+| GND       | Sleeve       |
 
-- [bt_app_core_utils](../common/bt_app_core_utils)
-- [bredr_app_common_utils](../common/bredr_app_common_utils)
-- [a2dp_sink_common_utils](../common/a2dp_utils/a2dp_sink_common_utils)
-- [a2dp_sink_int_codec_utils](../common/a2dp_utils/a2dp_sink_int_codec_utils)
-- [a2dp_sink_ext_codec_utils](../common/a2dp_utils/a2dp_sink_ext_codec_utils)
+## Software
 
-```
-+-------------------------+-------------------------+---------------------+
-|a2dp_sink_int_codec_utils|a2dp_sink_ext_codec_utils|                     |
-+-------------------------+-------------------------+                     |
-|               a2dp_sink_common_utils              |  bt_app_core_utils  |
-+---------------------------------------------------+                     |
-|               bredr_app_common_utils              |                     |
-+---------------------------------------------------+---------------------+
-```
+Built with ESP-IDF v5.5.3 using the Bluedroid Bluetooth stack.
 
-Detailed information can be viewed through the [../common/README.md](../common/README.md).
-
-## How to use this example
-
-### Hardware Required
-
-To play the sound, there is a need of loudspeaker and possibly an external I2S codec. Otherwise the example will only show a count of audio data packets received silently. Internal DAC can be selected and in this case external I2S codec may not be needed.
-
-For the I2S codec, pick whatever chip or board works for you; this code was written using a PCM5102 chip, but other I2S boards and chips will probably work as well. The default I2S connections are shown below, but these can be changed in menuconfig:
-
-| ESP pin   | I2S signal   |
-| :-------- | :----------- |
-| GPIO27    | LRCK         |
-| GPIO25    | DATA         |
-| GPIO26    | BCK          |
-
-If the internal DAC is selected, analog audio will be available on GPIO25 and GPIO26. The output resolution on these pins will always be limited to 8 bit because of the internal structure of the DACs.
-
-### Configure the project
+### Project Structure
 
 ```
-idf.py menuconfig
+bt_speaker/
+├── main/
+│   ├── main.c              # Entry point, Bluetooth callbacks
+│   ├── audio_output.c      # Audio pipeline, stats logging
+│   └── audio_output.h
+├── test/
+│   ├── capture_monitor.py  # Captures serial monitor output to file
+│   └── test_reconnect.py   # Parses monitor log, produces reconnect_log.csv
+└── README.md
 ```
 
-* Choose external I2S codec or internal DAC for audio output, and configure the output PINs under A2DP Sink Internal Codec Example Configuration.
+### How It Works
 
-### Build and Flash
+1. ESP32 advertises itself as a Classic Bluetooth device named "ESP32 Speaker"
+2. Phone pairs and connects via A2DP (Advanced Audio Distribution Profile)
+3. Phone streams SBC-compressed audio, ESP32 decodes it internally
+4. Decoded PCM samples are written to the I2S peripheral driving the DAC
+5. Audio outputs on GPIO25/26 to the 3.5mm jack
 
-Build the project and flash it to the board, then run monitor tool to view serial output.
+## Building and Flashing
 
-```
-idf.py -p PORT flash monitor
-```
+Requires ESP-IDF v5.x. Run from the ESP-IDF Command Prompt:
 
-(To exit the serial monitor, type ``Ctrl-]``.)
-
-## Example Output
-
-After the program is started, the example starts inquiry scan and page scan, awaiting being discovered and connected. Other bluetooth devices such as smart phones can discover a device named "ESP_SPEAKER". A smartphone or another ESP-IDF example of A2DP source can be used to connect to the local device.
-
-Once A2DP connection is set up, there will be a notification message with the remote device's bluetooth MAC address like the following:
-
-```
-I (106427) BT_AV: A2DP connection state: Connected, [64:a2:f9:69:57:a4]
+```bash
+idf.py set-target esp32
+idf.py -p COM6 flash monitor
 ```
 
-If a smartphone is used to connect to local device, starting to play music with an APP will result in the transmission of audio stream. The transmitting of audio stream will be visible in the application log including a count of audio data packets, like this:
+## Reconnect Testing
 
+The test suite measures Bluetooth reconnection reliability and timing.
+
+### Running Tests
+
+1. Flash firmware and open serial monitor:
+
+```bash
+python test/capture_monitor.py
 ```
-I (120627) BT_AV: A2DP audio state: Started
-I (122697) BT_AV: Audio packet count 100
-I (124697) BT_AV: Audio packet count 200
-I (126697) BT_AV: Audio packet count 300
-I (128697) BT_AV: Audio packet count 400
+
+2. Connect and disconnect your phone 5+ times while audio is playing
+
+3. Press Ctrl+C to stop capture, then parse results:
+
+```bash
+python test/test_reconnect.py test/monitor_log.txt
 ```
 
-Also, the sound will be heard if a loudspeaker is connected and possible external I2S codec is correctly configured. For ESP32 A2DP source example, the sound is noise as the audio source generates the samples with a random sequence.
+Results are saved to `reconnect_log.csv`.
 
-## Troubleshooting
-* For current stage, the supported audio codec in ESP32 A2DP is SBC. SBC data stream is transmitted to A2DP sink and then decoded into PCM samples as output. The PCM data format is normally of 44.1kHz sampling rate, two-channel 16-bit sample stream. Other SBC configurations in ESP32 A2DP sink is supported but need additional modifications of protocol stack settings.
-* As a usage limitation, ESP32 A2DP sink can support at most one connection with remote A2DP source devices. Also, A2DP sink cannot be used together with A2DP source at the same time, but can be used with other profiles such as SPP and HFP.
+### Results
+
+| Metric            | Value  |
+| ----------------- | ------ |
+| Total cycles      | 6      |
+| Average reconnect | 9.22s  |
+| Fastest reconnect | 5.76s  |
+| Slowest reconnect | 13.01s |
+
+Reconnect variance is caused by the ESP32 entering Bluetooth sniff mode between
+connections — cycles where sniff interval was 500ms were consistently slower than
+cycles where the link supervision timeout was shorter.
+
+## Known Issues / Future Work
+
+- [ ] Physical audio output pending (3.5mm breakout board)
+- [ ] AVRCP not initialized — play/pause/skip buttons on headphones don't work
+- [ ] Reconnect time variance could be reduced by tuning sniff mode parameters
+- [ ] Python test harness limited to manual connect/disconnect cycles on Windows
+      due to lack of Classic Bluetooth API support in modern Python libraries

@@ -11,6 +11,7 @@
 #include "esp_bt_device.h"
 #include "esp_gap_bt_api.h"
 #include "esp_a2dp_api.h"
+#include "esp_bt.h"
 
 #include "bt_app_core_utils.h"
 #include "bredr_app_common_utils.h"
@@ -87,6 +88,31 @@ static void bt_app_a2d_cb(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *param)
     case ESP_A2D_AUDIO_CFG_EVT:
     case ESP_A2D_SEP_REG_STATE_EVT:
     {
+        // log connection events
+        if (event == ESP_A2D_CONNECTION_STATE_EVT)
+        {
+            esp_a2d_cb_param_t *a2d = (esp_a2d_cb_param_t *)param;
+            if (a2d->conn_stat.state == ESP_A2D_CONNECTION_STATE_CONNECTED)
+            {
+                ESP_LOGI("TEST", "CONNECTED timestamp_ms:%lu", (unsigned long)esp_log_timestamp());
+            }
+            else if (a2d->conn_stat.state == ESP_A2D_CONNECTION_STATE_DISCONNECTED)
+            {
+                ESP_LOGI("TEST", "DISCONNECTED timestamp_ms:%lu", (unsigned long)esp_log_timestamp());
+            }
+        }
+#if CONFIG_EXAMPLE_A2DP_SINK_USE_EXTERNAL_CODEC == FALSE
+        bt_app_work_dispatch(bt_a2d_evt_int_codec_hdl, event, param, sizeof(esp_a2d_cb_param_t), NULL);
+#else
+        bt_app_work_dispatch(bt_a2d_evt_ext_codec_hdl, event, param, sizeof(esp_a2d_cb_param_t), NULL);
+#endif
+        break;
+    }
+    case ESP_A2D_CONNECTION_STATE_EVT:
+    case ESP_A2D_AUDIO_STATE_EVT:
+    case ESP_A2D_AUDIO_CFG_EVT:
+    case ESP_A2D_SEP_REG_STATE_EVT:
+    {
 #if CONFIG_EXAMPLE_A2DP_SINK_USE_EXTERNAL_CODEC == FALSE
         bt_app_work_dispatch(bt_a2d_evt_int_codec_hdl, event, param, sizeof(esp_a2d_cb_param_t), NULL);
 #else
@@ -122,6 +148,7 @@ static void bt_av_hdl_stack_evt(uint16_t event, void *p_param)
     case BT_APP_EVT_STACK_UP:
     {
         audio_output_init();
+        esp_bt_sleep_disable();
         esp_bt_gap_set_device_name(local_device_name);
         esp_bt_dev_register_callback(bt_app_dev_cb);
         esp_bt_gap_register_callback(bt_app_gap_cb);
